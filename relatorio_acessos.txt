@@ -1,0 +1,37 @@
+--- Todos os logs ---
+LogAcesso {idPessoa='P01', Nome da Area='Recepcao', Data e Hora=2025-03-10T08:15, Resultado='NEGADO', Motivo='PESSOA_INEXISTENTE'}
+LogAcesso {idPessoa='P01', Nome da Area='Cofre', Data e Hora=2025-03-10T08:20, Resultado='NEGADO', Motivo='PESSOA_INEXISTENTE'}
+LogAcesso {idPessoa='P02', Nome da Area='Escritorio Geral', Data e Hora=2025-03-10T09:00, Resultado='PERMITIDO', Motivo='SEM_MOTIVO'}
+LogAcesso {idPessoa='P02', Nome da Area='CPD', Data e Hora=2025-03-10T09:10, Resultado='NEGADO', Motivo='SENHA_INVALIDA'}
+LogAcesso {idPessoa='P03', Nome da Area='Cofre', Data e Hora=2025-03-10T10:05, Resultado='PERMITIDO', Motivo='SEM_MOTIVO'}
+LogAcesso {idPessoa='P03', Nome da Area='Sala Diretoria', Data e Hora=2025-03-10T10:10, Resultado='NEGADO', Motivo='SENHA_INVALIDA'}
+LogAcesso {idPessoa='P04', Nome da Area='CPD', Data e Hora=2025-03-10T11:00, Resultado='PERMITIDO', Motivo='SEM_MOTIVO'}
+LogAcesso {idPessoa='P07', Nome da Area='Sala Reuniao', Data e Hora=2025-03-10T11:15, Resultado='NEGADO', Motivo='NIVEL_ACESSO_INSUFICIENTE'}
+LogAcesso {idPessoa='P99', Nome da Area='Recepcao', Data e Hora=2025-03-10T11:30, Resultado='NEGADO', Motivo='PESSOA_INEXISTENTE'}
+LogAcesso {idPessoa='P06', Nome da Area='Cofre', Data e Hora=2025-03-10T11:45, Resultado='NEGADO', Motivo='PESSOA_INEXISTENTE'}
+LogAcesso {idPessoa='P02', Nome da Area='Estacionamento Interno', Data e Hora=2025-03-10T12:00, Resultado='PERMITIDO', Motivo='SEM_MOTIVO'}
+
+--- Relatório de Logs Particionados ---
+--- Total de tentativas: 11
+--- Logs Permitidos: 4
+--- Logs Negados: 7
+
+--- Tentativas por pessoa: ---
+{P01=2, P99=1, P03=2, P02=3, P04=1, P07=1, P06=1}
+
+---Tentativas por area: ---
+{Escritorio Geral=1, Sala Reuniao=1, Estacionamento Interno=1, CPD=2, Cofre=3, Sala Diretoria=1, Recepcao=2}
+
+--- Tentativas negadas por motivo: ---
+{PESSOA_INEXISTENTE=4, SENHA_INVALIDA=2, NIVEL_ACESSO_INSUFICIENTE=1}
+
+--- Porcentagem de sucesso por pessoa: ---
+{P01=0.0, P99=0.0, P03=50.0, P02=66.67, P04=100.0, P07=0.0, P06=0.0}
+
+--- Primeira negada em área crítica: ---
+LogAcesso {idPessoa='P01', Nome da Area='Cofre', Data e Hora=2025-03-10T08:20, Resultado='NEGADO', Motivo='PESSOA_INEXISTENTE'}
+
+--- Erros de importação:---
+Erro de senha na linha: 'P01;Ana Visitante;ana.visitante@email.com;123;VISITANTE' - Senha inválida
+Erro de email na linha: 'P05;Email Invalido;email-invalido-sem-arroba;abc;FUNCIONARIO' - Email inválido: email-invalido-sem-arroba
+Erro de senha na linha: 'P06;Senha Fraca;senha.fraca@empresa.com;123;GERENTE' - Senha inválida
